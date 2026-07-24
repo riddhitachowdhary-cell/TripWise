@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TripWise | AI Budget Planner</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-light">
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#">
+            ✈ TripWise
+        </a>
+
+        <div class="ms-auto">
+
+            <a href="home.html" class="btn btn-light">
+                ← Back
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Main -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-body p-5">
+
+<h2 class="text-center text-primary fw-bold mb-3">
+
+💰 AI Budget Planner
+
+</h2>
+
+<p class="text-center text-muted mb-4">
+
+Generate your personalized travel budget using Artificial Intelligence.
+
+</p>
+
+<!-- Destination -->
+
+<div class="mb-3">
+
+<label for="destination" class="form-label">
+
+Destination
+
+</label>
+
+<input
+type="text"
+id="destination"
+class="form-control"
+placeholder="Example: Goa"
+required>
+
+</div>
+
+<!-- Budget -->
+
+<div class="mb-3">
+
+<label for="budget" class="form-label">
+
+Estimated Budget (₹)
+
+</label>
+
+<input
+type="number"
+id="budget"
+class="form-control"
+placeholder="Example: 15000"
+required>
+
+</div>
+
+<!-- Days -->
+
+<div class="mb-3">
+
+<label for="days" class="form-label">
+
+Number of Days
+
+</label>
+
+<input
+type="number"
+id="days"
+class="form-control"
+placeholder="Example: 3"
+required>
+
+</div>
+
+<!-- Travelers -->
+
+<div class="mb-3">
+
+<label for="people" class="form-label">
+
+Number of Travelers
+
+</label>
+
+<input
+type="number"
+id="people"
+class="form-control"
+placeholder="Example: 2"
+required>
+
+</div>
+
+<!-- Style -->
+
+<div class="mb-4">
+
+<label for="travelStyle" class="form-label">
+
+Travel Style
+
+</label>
+
+<select
+id="travelStyle"
+class="form-select">
+
+<option value="Budget">Budget</option>
+
+<option value="Standard">Standard</option>
+
+<option value="Luxury">Luxury</option>
+
+</select>
+
+</div>
+
+<!-- Button -->
+
+<button
+id="generateBudget"
+class="btn btn-primary w-100">
+
+Generate AI Budget
+
+</button>
+
+<!-- Loader -->
+
+<div
+id="loader"
+class="text-center mt-4"
+style="display:none;">
+
+<div class="spinner-border text-primary"></div>
+
+<p class="mt-2">
+
+Generating your AI Budget...
+
+</p>
+
+</div>
+
+<!-- Result Card -->
+
+<div
+id="resultCard"
+class="card mt-4 shadow-sm"
+style="display:none;">
+
+<div class="card-header bg-success text-white fw-bold">
+
+💰 Your AI Budget Plan
+
+</div>
+
+<div class="card-body">
+
+<div
+id="result"
+style="white-space:pre-wrap;">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script src="protect.js"></script>
+<script src="ai-budget.js"></script>
+<script src="logout.js"></script>
+
+</body>
+
+</html>

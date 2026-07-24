@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TripWise | Package Details</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+background:#f5f7fb;
+}
+
+/* Image */
+
+#packageImage{
+width:100%;
+height:500px;
+object-fit:cover;
+}
+
+/* Detail Rows */
+
+.detail-row{
+padding:14px 0;
+border-bottom:1px solid #ececec;
+}
+
+.detail-label{
+font-weight:600;
+}
+
+.feature-card{
+transition:.3s;
+}
+
+.feature-card:hover{
+transform:translateY(-5px);
+}
+
+footer{
+margin-top:60px;
+}
+
+/* Tablet */
+
+@media(max-width:992px){
+
+#packageImage{
+
+height:350px;
+
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+#packageImage{
+
+height:260px;
+
+border-radius:15px 15px 0 0;
+
+}
+
+#packageName{
+
+font-size:30px;
+text-align:center;
+
+}
+
+.card-body{
+
+padding:25px !important;
+
+}
+
+.detail-row{
+
+font-size:15px;
+
+}
+
+.btn-lg{
+
+font-size:18px;
+
+}
+
+}
+
+/* Small Mobile */
+
+@media(max-width:576px){
+
+#packageImage{
+
+height:220px;
+
+}
+
+#packageName{
+
+font-size:26px;
+
+}
+
+.card-body{
+
+padding:18px !important;
+
+}
+
+.detail-row{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="#">
+✈ TripWise
+</a>
+
+<a href="package.html" class="btn btn-light">
+← Back
+</a>
+
+</div>
+
+</nav>
+
+<!-- Package -->
+
+<div class="container py-5">
+
+<div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+<div class="row g-0">
+
+<!-- Image -->
+
+<div class="col-12 col-lg-6">
+
+<img
+id="packageImage"
+src=""
+class="img-fluid">
+
+</div>
+
+<!-- Details -->
+
+<div class="col-12 col-lg-6">
+
+<div class="card-body p-4">
+
+<h2
+id="packageName"
+class="fw-bold text-primary mb-4">
+</h2>
+
+<div class="detail-row d-flex justify-content-between">
+
+<span class="detail-label">
+📍 Destination
+</span>
+
+<span id="destination"></span>
+
+</div>
+
+<div class="detail-row d-flex justify-content-between">
+
+<span class="detail-label">
+💰 Price
+</span>
+
+<span>
+
+₹<span id="price"></span>
+
+</span>
+
+</div>
+
+<div class="detail-row d-flex justify-content-between">
+
+<span class="detail-label">
+📅 Duration
+</span>
+
+<span id="days"></span>
+
+</div>
+
+<div class="detail-row d-flex justify-content-between">
+
+<span class="detail-label">
+⭐ Rating
+</span>
+
+<span>4.8 / 5</span>
+
+</div>
+
+<div class="detail-row d-flex justify-content-between">
+
+<span class="detail-label">
+🏨 Hotel
+</span>
+
+<span>3-Star Premium Hotel</span>
+
+</div>
+
+<div class="detail-row d-flex justify-content-between">
+
+<span class="detail-label">
+🍽 Meals
+</span>
+
+<span>Breakfast + Dinner</span>
+
+</div>
+
+<div class="detail-row d-flex justify-content-between">
+
+<span class="detail-label">
+🚖 Transport
+</span>
+
+<span>Airport Pickup & Drop</span>
+
+</div>
+
+<div class="detail-row d-flex justify-content-between">
+
+<span class="detail-label">
+🎯 Activities
+</span>
+
+<span>Sightseeing & Adventure</span>
+
+</div>
+
+<h4 class="mt-4">
+Description
+</h4>
+
+<p
+id="description"
+class="text-muted">
+</p>
+
+<div class="d-grid gap-3 mt-4">
+
+<button
+id="bookNow"
+class="btn btn-primary btn-lg">
+
+🧳 Book Now
+
+</button>
+
+<button
+id="wishlistBtn"
+class="btn btn-outline-danger btn-lg">
+
+❤ Add to Wishlist
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Why Choose -->
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card feature-card shadow border-0 text-center p-4 h-100">
+
+<h1>🏨</h1>
+
+<h5>Premium Hotels</h5>
+
+<p class="text-muted">
+
+Comfortable stays with top-class facilities.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card feature-card shadow border-0 text-center p-4 h-100">
+
+<h1>🍽</h1>
+
+<h5>Free Meals</h5>
+
+<p class="text-muted">
+
+Breakfast & Dinner Included
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card feature-card shadow border-0 text-center p-4 h-100">
+
+<h1>🚌</h1>
+
+<h5>Easy Transport</h5>
+
+<p class="text-muted">
+
+Airport Pickup & Sightseeing
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-3">
+
+© 2026 TripWise | Smart AI Travel Planner
+
+</footer>
+
+<script src="protect.js"></script>
+<script src="packagedetails.js"></script>
+<script src="logout.js"></script>
+
+</body>
+</html>

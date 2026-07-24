@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Trip Planner | TripWise</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="#">
+✈ TripWise
+</a>
+
+<div class="ms-auto">
+
+<a href="home.html" class="btn btn-light">
+← Back
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-body p-5">
+
+<h2 class="text-center text-primary fw-bold mb-2">
+
+🤖 AI Trip Planner
+
+</h2>
+
+<p class="text-center text-muted mb-5">
+
+Generate a personalized travel itinerary based on your destination,
+budget, duration and interests.
+
+</p>
+
+<form id="tripForm">
+
+<div class="mb-3">
+
+<label for="destination" class="form-label fw-semibold">
+
+📍 Destination
+
+</label>
+
+<input
+type="text"
+class="form-control"
+id="destination"
+placeholder="Example: Goa"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label for="budget" class="form-label fw-semibold">
+
+💰 Budget (₹)
+
+</label>
+
+<input
+type="number"
+class="form-control"
+id="budget"
+placeholder="Example: 25000"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">
+
+📅 Number of Days
+
+</label>
+
+<input
+type="number"
+class="form-control"
+id="days"
+placeholder="Example: 5"
+required>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label fw-semibold">
+
+👨‍👩‍👧‍👦 Number of Travellers
+
+</label>
+
+<input
+type="number"
+class="form-control"
+id="travellers"
+placeholder="Example: 4"
+min="1"
+max="10"
+required>
+
+</div>
+
+<div id="travellerInterests"></div>
+
+<button
+type="submit"
+class="btn btn-primary w-100 mt-4">
+
+Generate AI Trip Plan
+
+</button>
+
+</form>
+
+<div id="loader" class="text-center mt-5" style="display:none;">
+
+<div class="spinner-border text-primary"></div>
+
+<p class="mt-3">
+
+Generating your perfect trip...
+
+</p>
+
+</div>
+
+<div id="resultCard" class="card mt-5 shadow border-0" style="display:none;">
+
+<div class="card-header bg-primary text-white">
+
+<h4 class="mb-0">
+
+🤖 Your AI Travel Plan
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div id="result" style="white-space:pre-wrap;"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+const travellerInput = document.getElementById("travellers");
+const interestContainer = document.getElementById("travellerInterests");
+
+travellerInput.addEventListener("input", function () {
+
+    interestContainer.innerHTML = "";
+
+    let count = Number(this.value);
+
+    for(let i=1;i<=count;i++){
+
+        interestContainer.innerHTML += `
+
+        <div class="card mt-4 shadow-sm">
+
+            <div class="card-body">
+
+                <h5 class="text-primary mb-3">
+
+                    Traveller ${i} Interests
+
+                </h5>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Adventure">
+                            <label class="form-check-label">Adventure</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Beach">
+                            <label class="form-check-label">Beach</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Mountains">
+                            <label class="form-check-label">Mountains</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Nature">
+                            <label class="form-check-label">Nature</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Food">
+                            <label class="form-check-label">Food</label>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Shopping">
+                            <label class="form-check-label">Shopping</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Photography">
+                            <label class="form-check-label">Photography</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Historical Places">
+                            <label class="form-check-label">Historical Places</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Nightlife">
+                            <label class="form-check-label">Nightlife</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input travellerInterest" type="checkbox" value="Wildlife">
+                            <label class="form-check-label">Wildlife</label>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+
+    }
+
+});
+
+</script>
+
+<script src="ai-trip.js"></script>
+
+</body>
+
+</html>

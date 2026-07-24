@@ -1,0 +1,282 @@
+/* ================= ABOUT HERO ================= */
+
+.about-hero{
+    background: linear-gradient(135deg,#0d6efd,#4dabf7);
+    color:white;
+    padding:90px 0;
+}
+
+.about-hero h1{
+    font-size:55px;
+    font-weight:700;
+}
+
+.about-hero p{
+    font-size:20px;
+    line-height:1.8;
+}
+
+.about-hero img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+/* ================= MISSION ================= */
+
+.about-section{
+    padding:80px 0;
+}
+
+.about-section img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.about-section h2{
+    font-size:40px;
+    font-weight:700;
+    color:#0d6efd;
+}
+
+.about-section p{
+    font-size:18px;
+    color:#555;
+    line-height:1.8;
+}
+
+/* ================= CARDS ================= */
+
+.about-card{
+    border:none;
+    border-radius:18px;
+    padding:25px;
+    height:100%;
+    transition:.3s;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.about-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.about-card h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.about-card h5{
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.about-card p{
+    color:#666;
+    margin-bottom:0;
+}
+
+/* ================= TEAM ================= */
+
+.team-card{
+    background:white;
+    max-width:450px;
+    margin:auto;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 12px 25px rgba(0,0,0,.08);
+}
+
+.developer-icon{
+    width:140px;
+    height:140px;
+    margin:auto;
+    border-radius:50%;
+    background:#eaf3ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:70px;
+    border:5px solid #0d6efd;
+}
+
+.team-card h4{
+    margin-top:25px;
+    font-weight:700;
+}
+
+.team-card p{
+    color:#666;
+    line-height:1.7;
+}
+
+/* ================= BUTTON ================= */
+
+.about-hero .btn{
+    padding:14px 35px;
+    font-size:18px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width:991px){
+
+.about-hero{
+    text-align:center;
+    padding:70px 0;
+}
+
+.about-hero h1{
+    font-size:42px;
+}
+
+.about-hero p{
+    font-size:18px;
+}
+
+.about-hero img{
+    margin-top:35px;
+    height:320px;
+}
+
+.about-section{
+    text-align:center;
+    padding:60px 0;
+}
+
+.about-section img{
+    margin-bottom:30px;
+    height:300px;
+}
+
+.about-section h2{
+    font-size:34px;
+}
+
+.about-card{
+    margin-bottom:20px;
+}
+
+.team-card{
+    max-width:100%;
+}
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:767px){
+
+.about-hero{
+    padding:55px 0;
+}
+
+.about-hero h1{
+    font-size:34px;
+}
+
+.about-hero p{
+    font-size:16px;
+}
+
+.about-hero img{
+    height:240px;
+    margin-top:25px;
+}
+
+.about-section{
+    padding:50px 0;
+}
+
+.about-section img{
+    height:240px;
+}
+
+.about-section h2{
+    font-size:28px;
+}
+
+.about-section p{
+    font-size:16px;
+}
+
+.about-card{
+    padding:20px;
+}
+
+.about-card h1{
+    font-size:42px;
+}
+
+.about-card h5{
+    font-size:20px;
+}
+
+.team-card{
+    padding:30px 20px;
+}
+
+.developer-icon{
+    width:110px;
+    height:110px;
+    font-size:55px;
+}
+
+.about-hero .btn{
+    width:100%;
+    padding:12px;
+}
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width:480px){
+
+.about-hero h1{
+    font-size:30px;
+}
+
+.about-hero p{
+    font-size:15px;
+}
+
+.about-hero img{
+    height:200px;
+}
+
+.about-section img{
+    height:200px;
+}
+
+.about-card h1{
+    font-size:36px;
+}
+
+.about-card h5{
+    font-size:18px;
+}
+
+.about-card p{
+    font-size:14px;
+}
+
+.team-card h4{
+    font-size:22px;
+}
+
+.team-card p{
+    font-size:15px;
+}
+
+.developer-icon{
+    width:95px;
+    height:95px;
+    font-size:45px;
+}
+
+}

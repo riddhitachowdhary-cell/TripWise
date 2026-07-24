@@ -1,0 +1,2908 @@
+/* Hero Banner */
+
+.hero-section{
+    background-image: url("travel.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;          
+    position: relative;
+}
+
+.hero-overlay{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+}
+
+
+.hero-section h1{
+    font-size:72px;
+    line-height:1.1;
+    font-weight:700;
+}
+
+.hero-section p{
+    font-size:24px;
+    max-width:600px;
+    margin:30px 0;
+}
+
+.hero-section .btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:18px 38px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    border-radius:12px;
+
+    width:auto;
+
+    min-width:280px;
+
+    white-space:nowrap;
+
+}
+/* Hero Section */
+
+.hero{
+    padding:70px 0;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero p{
+    font-size:18px;
+    color:gray;
+}
+
+.travel img{
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    border-radius:20px;
+}
+/* Search Section */
+
+.search-section{
+
+    margin-top:-70px;
+
+    position:relative;
+
+    z-index:10;
+
+}
+
+.search-box{
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:20px;
+
+}
+
+.form-control,
+.form-select{
+
+    height:50px;
+
+}
+
+.search-box button{
+
+    height:50px;
+
+}
+/* Destination Cards */
+
+.destination-card{
+
+    border: none;
+
+    border-radius: 15px;
+
+    transition: 0.3s;
+
+    cursor: pointer;
+
+}
+
+.destination-card img{
+
+    height: 140px;
+
+    object-fit: cover;
+
+    border-radius: 15px 15px 0 0;
+
+}
+
+.destination-card:hover{
+
+    transform: translateY(-8px);
+
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+
+}
+/* Why Choose Us */
+
+.feature-card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    transition:0.3s;
+
+    margin-bottom:20px;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+}
+
+.icon{
+
+    font-size:40px;
+
+    margin-bottom:15px;
+
+}
+/* Footer */
+
+.footer-link{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+.footer-link:hover{
+
+    color:#0d6efd;
+
+}
+
+footer p{
+
+    color:#d6d6d6;
+
+}
+.login-body{
+
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#edf5ff,#dbeafe);
+    font-family:'Segoe UI',sans-serif;
+    padding:20px;
+    overflow:hidden;
+
+}
+
+/* ================= CARD ================= */
+
+.login-card{
+
+    width:100%;
+    max-width:1250px;
+    background:#fff;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 15px 45px rgba(0,0,0,.15);
+
+}
+
+.login-card:hover{
+
+    transform:translateY(-4px);
+    transition:.3s;
+
+}
+
+/* ================= IMAGE ================= */
+
+.login-image{
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+}
+
+.login-overlay{
+
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+.overlay-content{
+
+    width:85%;
+    color:#fff;
+    text-align:center;
+
+}
+
+.overlay-content h1{
+
+    font-size:3rem;
+    font-weight:700;
+    line-height:1.15;
+    margin-bottom:18px;
+
+}
+
+.overlay-content h2{
+
+    font-size:1.3rem;
+    font-weight:500;
+    margin-bottom:22px;
+
+}
+
+.overlay-content p{
+
+    font-size:1.05rem;
+    line-height:1.7;
+    margin-bottom:10px;
+
+}
+
+.login-body{
+
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+    background:linear-gradient(135deg,#edf5ff,#dbeafe);
+    font-family:'Segoe UI',sans-serif;
+    overflow-y:auto;
+    overflow-x:hidden;
+
+}
+
+/* ================= LOGIN CARD ================= */
+
+.login-card{
+
+    width:100%;
+    max-width:1220px;
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 18px 45px rgba(0,0,0,.15);
+    transition:.3s;
+
+}
+
+.login-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/* ================= LEFT IMAGE ================= */
+
+.login-image{
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+}
+
+.login-overlay{
+
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+
+}
+
+.overlay-content{
+
+    color:#fff;
+    text-align:center;
+    width:90%;
+
+}
+
+.overlay-content h1{
+
+    font-size:2.6rem;
+    font-weight:700;
+    line-height:1.2;
+    margin-bottom:20px;
+
+}
+
+.overlay-content h2{
+
+    font-size:1.2rem;
+    font-weight:500;
+    margin-bottom:25px;
+
+}
+
+.overlay-content p{
+
+    font-size:1rem;
+    line-height:1.8;
+    margin:8px 0;
+
+}
+
+/* ================= RIGHT LOGIN ================= */
+
+.login-box{
+
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:22px 42px;
+
+}
+
+.login-box h5{
+
+    font-size:18px;
+
+}
+
+.login-box h2{
+
+    font-size:2.5rem;
+    margin-bottom:5px;
+
+}
+
+.login-box p{
+
+    font-size:15px;
+    margin-bottom:14px;
+
+}
+
+/* ================= FORM ================= */
+
+.form-label{
+
+    font-weight:600;
+    margin-bottom:5px;
+
+}
+
+.mb-3{
+
+    margin-bottom:14px !important;
+
+}
+
+.login-box .form-control{
+
+    height:50px;
+    border-radius:14px;
+    border:1px solid #d9d9d9;
+    padding:12px 16px;
+    transition:.3s;
+
+}
+
+.login-box .form-control:focus{
+
+    border-color:#0d6efd;
+    box-shadow:0 0 10px rgba(13,110,253,.18);
+
+}
+
+/* ================= REMEMBER ================= */
+
+.form-check{
+
+    margin:0;
+
+}
+
+.form-check-label{
+
+    font-size:14px;
+
+}
+
+/* ================= LINKS ================= */
+
+.login-box a{
+
+    text-decoration:none;
+    font-weight:500;
+
+}
+
+.login-box a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ================= LOGIN BUTTON ================= */
+
+.login-btn{
+
+    height:50px;
+    border-radius:14px;
+    font-size:17px;
+    font-weight:600;
+    margin-top:8px;
+    transition:.3s;
+
+}
+
+.login-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* ================= MESSAGE ================= */
+
+#message{
+
+    min-height:18px;
+    margin:8px 0;
+
+}
+
+/* ================= DIVIDER ================= */
+
+hr{
+
+    margin:15px 0;
+
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width:991px){
+
+.login-body{
+
+    padding:20px;
+
+}
+
+.login-card{
+
+    border-radius:22px;
+
+}
+
+.login-image{
+
+    height:320px;
+
+}
+
+.overlay-content h1{
+
+    font-size:2.2rem;
+
+}
+
+.overlay-content h2{
+
+    font-size:1rem;
+
+}
+
+.overlay-content p{
+
+    font-size:.95rem;
+
+}
+
+.login-box{
+
+    padding:30px;
+
+}
+
+.login-box h2{
+
+    font-size:2.2rem;
+
+}
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+.login-body{
+
+    padding:12px;
+
+}
+
+.login-card{
+
+    border-radius:20px;
+
+}
+
+.login-image{
+
+    height:250px;
+
+}
+
+.overlay-content h1{
+
+    font-size:2rem;
+
+}
+
+.overlay-content h2{
+
+    font-size:.95rem;
+
+}
+
+.overlay-content p{
+
+    font-size:.9rem;
+    line-height:1.6;
+
+}
+
+.login-box{
+
+    padding:25px 22px;
+
+}
+
+.login-box h2{
+
+    font-size:2rem;
+
+}
+
+.login-box .form-control{
+
+    height:48px;
+
+}
+
+.login-btn{
+
+    height:48px;
+
+}
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media(max-width:576px){
+
+.login-body{
+
+    padding:10px;
+
+}
+
+.login-card{
+
+    border-radius:18px;
+
+}
+
+.login-image{
+
+    height:220px;
+
+}
+
+.overlay-content h1{
+
+    font-size:1.7rem;
+
+}
+
+.overlay-content h2{
+
+    font-size:.9rem;
+
+}
+
+.overlay-content p{
+
+    font-size:.82rem;
+    line-height:1.5;
+
+}
+
+.login-box{
+
+    padding:20px 18px;
+
+}
+
+.login-box h2{
+
+    font-size:1.7rem;
+
+}
+
+.login-box p{
+
+    font-size:14px;
+
+}
+
+.form-label{
+
+    font-size:14px;
+
+}
+
+.login-box .form-control{
+
+    height:46px;
+    font-size:15px;
+
+}
+
+.login-btn{
+
+    height:46px;
+    font-size:15px;
+
+}
+
+.form-check-label{
+
+    font-size:13px;
+
+}
+
+.login-box .small{
+
+    font-size:13px;
+
+}
+
+}
+.destination-card{
+
+border:none;
+
+border-radius:15px;
+
+transition:0.3s;
+
+}
+
+.destination-card img{
+
+height:220px;
+
+object-fit:cover;
+
+border-radius:15px 15px 0 0;
+
+}
+
+.destination-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+
+}
+
+.destination-card h5{
+
+font-weight:bold;
+
+}
+
+.destination-card p{
+
+color:gray;
+
+}
+.card{
+
+    border: none;
+
+    border-radius: 15px;
+
+    box-shadow: 0px 4px 10px lightgray;
+
+}
+
+.card img{
+
+    height: 220px;
+
+    object-fit: cover;
+
+}
+
+.card:hover{
+
+    transform: translateY(-8px);
+
+    transition: 0.3s;
+
+}
+
+.card-body{
+
+    text-align: center;
+
+}
+
+.btn{
+
+    border-radius: 10px;
+
+}
+img{
+
+height:350px;
+
+width:100%;
+
+object-fit:cover;
+
+}
+
+button{
+
+margin-top:20px;
+
+height:50px;
+
+border-radius:10px;
+
+}
+body{
+
+background:#f4f8fc;
+
+}
+
+.card{
+
+max-width:500px;
+
+margin:auto;
+
+border-radius:15px;
+
+}
+
+button{
+
+height:50px;
+
+}
+.card{
+
+    border:none;
+
+    border-radius:15px;
+
+}
+
+.form-control,
+.form-select{
+
+    height:50px;
+
+}
+
+.btn{
+
+    height:50px;
+
+    border-radius:10px;
+
+}
+
+body{
+
+    background:#f5f8fc;
+
+}
+body{
+
+    background:#f5f8fc;
+
+}
+
+.card{
+
+    border:none;
+
+    border-radius:15px;
+
+}
+
+.card img{
+
+    height:180px;
+
+    width:100%;
+
+    object-fit:cover;
+
+}
+
+.badge{
+
+    font-size:15px;
+
+    padding:10px;
+
+}
+body{
+
+    background:#f5f8fc;
+
+}
+
+.card{
+
+    border:none;
+
+    border-radius:15px;
+
+}
+
+.profile-image{
+
+    width:150px;
+
+    height:150px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid #0d6efd;
+
+}
+
+.btn{
+
+    height:50px;
+
+    border-radius:10px;
+
+}
+body{
+
+    background:#f5f8fc;
+
+}
+
+.card{
+
+    border:none;
+
+    border-radius:15px;
+
+}
+
+.form-control{
+
+    height:50px;
+
+}
+
+.btn{
+
+    height:50px;
+
+    border-radius:10px;
+
+}
+
+a{
+
+    text-decoration:none;
+
+}
+body{
+
+background:#f5f8fc;
+
+}
+
+.card{
+
+border:none;
+
+border-radius:15px;
+
+}
+
+.card h3{
+
+color:#0d6efd;
+
+font-weight:bold;
+
+}
+
+table{
+
+background:white;
+
+}
+body{
+
+background:#f5f8fc;
+
+}
+
+.card{
+
+border:none;
+
+border-radius:15px;
+
+}
+
+.form-control,
+.form-select{
+
+height:50px;
+
+}
+
+textarea.form-control{
+
+height:auto;
+
+}
+
+.btn{
+
+height:50px;
+
+border-radius:10px;
+
+}
+.destination-card{
+    transition:0.4s;
+    cursor:pointer;
+    border:none;
+    overflow:hidden;
+}
+
+.destination-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.destination-card img{
+    transition:.5s;
+}
+
+.destination-card:hover img{
+    transform:scale(1.08);
+}
+
+.feature-card{
+    transition:.4s;
+    border-radius:20px;
+    padding:30px;
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.btn{
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+@media(max-width:768px){
+
+.hero-section{
+    min-height:80vh;
+    text-align:center;
+}
+
+.hero-section h1{
+    font-size:2.4rem;
+}
+
+.hero-section p{
+    font-size:1rem;
+}
+
+.search-box{
+    margin-top:-30px;
+}
+
+.destination-card{
+    margin-bottom:20px;
+}
+
+.feature-card{
+    margin-bottom:25px;
+}
+
+footer{
+    text-align:center;
+}
+
+.navbar .btn{
+    width:100%;
+}
+
+
+}
+
+/* ================= PACKAGE PAGE ================= */
+
+#packageContainer .card{
+
+border:none;
+
+border-radius:18px;
+
+overflow:hidden;
+
+transition:.35s;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+height:100%;
+
+}
+
+#packageContainer .card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 18px 35px rgba(0,0,0,.18);
+
+}
+
+#packageContainer img{
+
+width:100%;
+
+height:230px;
+
+object-fit:cover;
+
+}
+
+#packageContainer .card-body{
+
+padding:20px;
+
+}
+
+#packageContainer h5{
+
+font-weight:700;
+
+}
+
+#packageContainer .btn{
+
+border-radius:10px;
+
+}
+
+/* Mobile */
+
+@media (max-width:992px){
+
+#packageContainer img{
+
+height:220px;
+
+}
+
+}
+
+@media (max-width:768px){
+
+h2{
+
+font-size:30px;
+
+}
+
+#packageContainer img{
+
+height:210px;
+
+}
+
+.navbar-brand{
+
+font-size:24px;
+
+}
+
+}
+
+@media (max-width:576px){
+
+.container{
+
+padding-left:18px;
+
+padding-right:18px;
+
+}
+
+#packageContainer img{
+
+height:200px;
+
+}
+
+h2{
+
+font-size:26px;
+
+}
+
+p{
+
+font-size:15px;
+
+}
+
+}
+.card{
+    transition:0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+}
+
+.card-img-top{
+    width:100%;
+    object-fit:cover;
+}
+
+@media(max-width:768px){
+
+.card-img-top{
+    height:200px !important;
+}
+
+h4{
+    font-size:1.2rem;
+}
+
+}
+
+@media(max-width:576px){
+
+.card{
+    margin-bottom:20px;
+}
+
+.card-img-top{
+    height:190px !important;
+}
+
+}
+/* Package Details */
+
+@media (max-width:992px){
+
+#packageImage{
+
+height:280px !important;
+
+border-radius:20px 20px 0 0;
+
+}
+
+.card-body{
+
+padding:25px !important;
+
+}
+
+}
+
+@media (max-width:768px){
+
+#packageName{
+
+font-size:30px;
+
+text-align:center;
+
+}
+
+.card-body{
+
+text-align:left;
+
+}
+
+.card-body .d-flex{
+
+font-size:16px;
+
+}
+
+.btn-lg{
+
+font-size:18px;
+
+padding:12px;
+
+}
+
+}
+
+@media (max-width:576px){
+
+#packageImage{
+
+height:220px !important;
+
+}
+
+#packageName{
+
+font-size:26px;
+
+}
+
+.card-body{
+
+padding:18px !important;
+
+}
+
+.card-body .d-flex{
+
+flex-direction:row;
+
+justify-content:space-between;
+
+font-size:15px;
+
+}
+
+#description{
+
+font-size:15px;
+
+}
+
+.btn{
+
+width:100%;
+
+}
+
+}
+.card{
+    border-radius:20px;
+}
+
+.form-control,
+.form-select{
+    border-radius:12px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    box-shadow:0 0 12px rgba(13,110,253,.25);
+}
+
+.btn-primary{
+    border-radius:12px;
+}
+
+@media(max-width:768px){
+
+    h2{
+        font-size:28px;
+    }
+
+    .card{
+        padding:20px !important;
+    }
+
+    .form-control,
+    .form-select{
+        font-size:15px;
+    }
+
+    .btn{
+        font-size:17px;
+    }
+
+}
+
+@media(max-width:576px){
+
+    h2{
+        font-size:24px;
+    }
+
+    p{
+        font-size:14px;
+    }
+
+    .container{
+        padding-left:18px;
+        padding-right:18px;
+    }
+
+}
+.logout-btn{
+    margin-top: -2px;
+}
+
+/* ================= Manage Packages ================= */
+
+.container{
+    max-width:1200px;
+}
+
+.table{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.table th,
+.table td{
+    vertical-align:middle;
+    text-align:center;
+    padding:15px;
+}
+
+.table img{
+    width:100px;
+    height:70px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.btn{
+    border-radius:10px;
+    font-weight:500;
+}
+
+/* ================= Tablet ================= */
+
+@media(max-width:991px){
+
+.container{
+    margin-top:30px !important;
+    padding:0 20px;
+}
+
+h2{
+    font-size:30px;
+}
+
+.table th,
+.table td{
+    padding:12px;
+    font-size:15px;
+}
+
+.table img{
+    width:80px;
+    height:60px;
+}
+
+.btn{
+    font-size:15px;
+}
+
+}
+
+/* ================= Mobile ================= */
+
+@media(max-width:768px){
+
+.container{
+    padding:0 15px;
+}
+
+h2{
+    font-size:26px;
+}
+
+p{
+    font-size:14px;
+}
+
+.text-end{
+    text-align:center !important;
+}
+
+.text-end .btn{
+    width:100%;
+    margin-bottom:15px;
+}
+
+.table{
+    min-width:650px;
+}
+
+.table-responsive{
+    border-radius:12px;
+}
+
+.table th,
+.table td{
+    font-size:14px;
+    white-space:nowrap;
+}
+
+.table img{
+    width:70px;
+    height:50px;
+}
+
+}
+
+/* ================= Small Mobile ================= */
+
+@media(max-width:576px){
+
+.container{
+    padding:0 10px;
+}
+
+h2{
+    font-size:22px;
+}
+
+p{
+    font-size:13px;
+}
+
+.table th,
+.table td{
+    font-size:13px;
+    padding:10px;
+}
+
+.table img{
+    width:60px;
+    height:45px;
+}
+
+.btn{
+    font-size:14px;
+}
+
+}
+/* ================= Manage Bookings ================= */
+
+.table{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.table th,
+.table td{
+    text-align:center;
+    vertical-align:middle;
+    padding:14px;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+}
+
+.btn{
+    border-radius:8px;
+    font-weight:500;
+}
+
+/* ================= Tablet ================= */
+
+@media (max-width:991px){
+
+.container{
+    margin-top:30px !important;
+    padding:0 20px;
+}
+
+h2{
+    font-size:30px;
+}
+
+.table th,
+.table td{
+    font-size:15px;
+    padding:12px;
+}
+
+}
+
+/* ================= Mobile ================= */
+
+@media (max-width:768px){
+
+.container{
+    margin-top:20px !important;
+    padding:0 15px;
+}
+
+h2{
+    font-size:26px;
+}
+
+p{
+    font-size:14px;
+}
+
+.card{
+    padding:15px !important;
+}
+
+.table-responsive{
+    overflow-x:auto;
+    border-radius:12px;
+}
+
+.table{
+    min-width:850px;
+}
+
+.table th,
+.table td{
+    white-space:nowrap;
+    font-size:14px;
+    padding:10px;
+}
+
+.btn{
+    font-size:14px;
+    padding:6px 12px;
+}
+
+}
+
+/* ================= Small Mobile ================= */
+
+@media (max-width:576px){
+
+.container{
+    padding:0 10px;
+}
+
+h2{
+    font-size:22px;
+}
+
+p{
+    font-size:13px;
+}
+
+.card{
+    padding:12px !important;
+}
+
+.table th,
+.table td{
+    font-size:13px;
+    padding:8px;
+}
+
+.btn{
+    font-size:13px;
+    padding:5px 10px;
+}
+
+}
+/* ================= MY BOOKINGS ================= */
+
+.table{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.table th,
+.table td{
+    text-align:center;
+    vertical-align:middle;
+    padding:14px;
+}
+
+.table th{
+    white-space:nowrap;
+}
+
+/* Action Column */
+.table th:last-child,
+.table td:last-child{
+    width:130px;
+    min-width:130px;
+}
+
+/* Buttons */
+.btn{
+    border-radius:8px;
+    font-weight:500;
+    white-space:nowrap;
+}
+
+.cancel-btn{
+    min-width:90px;
+    padding:8px 18px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+/* ================= Tablet ================= */
+
+@media (max-width:991px){
+
+.container{
+    margin-top:30px !important;
+    padding:0 20px;
+}
+
+h2{
+    font-size:30px;
+}
+
+.table th,
+.table td{
+    font-size:15px;
+    padding:12px;
+}
+
+.table th:last-child,
+.table td:last-child{
+    width:120px;
+    min-width:120px;
+}
+
+.cancel-btn{
+    min-width:85px;
+    padding:7px 16px;
+}
+
+.navbar-brand{
+    font-size:24px;
+}
+
+.navbar .btn{
+    font-size:15px;
+}
+
+}
+
+/* ================= Mobile ================= */
+
+@media (max-width:768px){
+
+.container{
+    margin-top:20px !important;
+    padding:0 15px;
+}
+
+h2{
+    font-size:26px;
+}
+
+p{
+    font-size:14px;
+}
+
+.table-responsive{
+    overflow-x:auto;
+    border-radius:12px;
+}
+
+.table{
+    min-width:900px;
+}
+
+.table th,
+.table td{
+    white-space:nowrap;
+    font-size:14px;
+    padding:10px;
+}
+
+.table th:last-child,
+.table td:last-child{
+    width:120px;
+    min-width:120px;
+}
+
+.cancel-btn{
+    min-width:80px;
+    padding:6px 14px;
+    font-size:14px;
+}
+
+.navbar-brand{
+    font-size:20px;
+}
+
+.navbar .btn{
+    font-size:14px;
+    padding:6px 12px;
+}
+
+}
+
+/* ================= Small Mobile ================= */
+
+@media (max-width:576px){
+
+.container{
+    padding:0 10px;
+}
+
+h2{
+    font-size:22px;
+}
+
+p{
+    font-size:13px;
+}
+
+.table th,
+.table td{
+    font-size:13px;
+    padding:8px;
+}
+
+.table th:last-child,
+.table td:last-child{
+    width:110px;
+    min-width:110px;
+}
+
+.cancel-btn{
+    min-width:75px;
+    padding:5px 12px;
+    font-size:13px;
+}
+
+.navbar-brand{
+    font-size:18px;
+}
+
+.navbar .btn{
+    font-size:13px;
+    padding:5px 10px;
+}
+
+}
+
+body{
+    background:#f5f7fb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Package Image */
+
+#packageImage{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+}
+
+/* Detail Rows */
+
+.detail-row{
+    padding:14px 0;
+    border-bottom:1px solid #ececec;
+}
+
+.detail-label{
+    font-weight:600;
+}
+
+/* Feature Cards */
+
+.feature-card{
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-5px);
+}
+
+/* Buttons */
+
+#bookNow,
+#wishlistBtn{
+
+    width:100%;
+    height:58px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:18px;
+    font-weight:600;
+
+    border-radius:12px;
+
+    white-space:nowrap;
+
+}
+
+#wishlistBtn{
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+
+}
+
+/* Footer */
+
+footer{
+
+    margin-top:60px;
+
+}
+
+/* ===================== Tablet ===================== */
+
+@media(max-width:992px){
+
+#packageImage{
+
+    height:350px;
+
+}
+
+.card-body{
+
+    padding:30px !important;
+
+}
+
+#packageName{
+
+    font-size:34px;
+
+}
+
+.detail-row{
+
+    font-size:15px;
+
+}
+
+}
+
+/* ===================== Mobile ===================== */
+
+@media(max-width:768px){
+
+.navbar-brand{
+
+    font-size:22px;
+
+}
+
+.navbar .btn{
+
+    font-size:14px;
+    padding:6px 12px;
+
+}
+
+#packageImage{
+
+    height:260px;
+    border-radius:15px 15px 0 0;
+
+}
+
+.card-body{
+
+    padding:25px !important;
+
+}
+
+#packageName{
+
+    font-size:30px;
+    text-align:center;
+
+}
+
+.detail-row{
+
+    font-size:15px;
+
+}
+
+.detail-row span:last-child{
+
+    text-align:right;
+
+}
+
+.d-grid{
+
+    gap:15px !important;
+
+}
+
+#bookNow,
+#wishlistBtn{
+
+    height:54px;
+    font-size:17px;
+
+}
+
+.feature-card{
+
+    margin-bottom:15px;
+
+}
+
+}
+
+/* ===================== Small Mobile ===================== */
+
+@media(max-width:576px){
+
+.navbar-brand{
+
+    font-size:20px;
+
+}
+
+.navbar .btn{
+
+    font-size:13px;
+    padding:5px 10px;
+
+}
+
+#packageImage{
+
+    height:220px;
+
+}
+
+.card-body{
+
+    padding:18px !important;
+
+}
+
+#packageName{
+
+    font-size:26px;
+
+}
+
+.detail-row{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:10px;
+
+    font-size:14px;
+
+}
+
+.detail-label{
+
+    min-width:120px;
+
+}
+
+#bookNow,
+#wishlistBtn{
+
+    height:52px;
+
+    font-size:16px;
+
+    padding:0 12px;
+
+    white-space:nowrap;
+
+}
+
+#wishlistBtn{
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+
+}
+
+.feature-card{
+
+    padding:20px !important;
+
+}
+
+.feature-card h5{
+
+    font-size:18px;
+
+}
+
+.feature-card p{
+
+    font-size:14px;
+
+}
+
+footer{
+
+    font-size:14px;
+
+}
+
+}
+body{
+    background:#f5f7fb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.container{
+    padding-top:30px;
+    padding-bottom:30px;
+}
+
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.card-header{
+    padding:20px;
+}
+
+.card-header h2{
+    margin:0;
+    font-size:32px;
+    font-weight:700;
+}
+
+.card-body{
+    padding:35px;
+}
+
+h4{
+    font-weight:700;
+}
+
+.table{
+    margin-bottom:30px;
+}
+
+.table th{
+    width:45%;
+    white-space:nowrap;
+    font-weight:600;
+}
+
+.table td{
+    word-break:break-word;
+}
+
+#payBtn{
+    height:55px;
+    font-size:18px;
+    font-weight:600;
+    border-radius:12px;
+    transition:.3s;
+}
+
+#payBtn:hover{
+    transform:translateY(-2px);
+}
+
+/* ================= Tablet ================= */
+
+@media(max-width:992px){
+
+.container{
+    margin-top:20px !important;
+    padding:20px;
+}
+
+.card-body{
+    padding:30px;
+}
+
+.card-header h2{
+    font-size:28px;
+}
+
+h4{
+    font-size:24px;
+}
+
+.table th,
+.table td{
+    font-size:16px;
+}
+
+#payBtn{
+    height:52px;
+    font-size:17px;
+}
+
+}
+
+/* ================= Mobile ================= */
+
+@media(max-width:768px){
+
+.container{
+    margin-top:10px !important;
+    padding:15px;
+}
+
+.card{
+    border-radius:16px;
+}
+
+.card-header{
+    padding:18px;
+}
+
+.card-header h2{
+    font-size:24px;
+}
+
+.card-body{
+    padding:22px;
+}
+
+h4{
+    text-align:center;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.table{
+    margin-bottom:20px;
+}
+
+.table th,
+.table td{
+    font-size:15px;
+    padding:10px 8px;
+}
+
+#payBtn{
+    height:50px;
+    font-size:16px;
+}
+
+}
+
+/* ================= Small Mobile ================= */
+
+@media(max-width:576px){
+
+.container{
+    padding:10px;
+}
+
+.card{
+    border-radius:14px;
+}
+
+.card-header h2{
+    font-size:22px;
+}
+
+.card-body{
+    padding:18px;
+}
+
+h4{
+    font-size:20px;
+}
+
+.table th,
+.table td{
+    font-size:14px;
+    padding:8px 6px;
+}
+
+.table th{
+    width:42%;
+}
+
+#payBtn{
+    height:48px;
+    font-size:15px;
+}
+
+}
+/* ================= Register Page ================= */
+
+body{
+    background:#f5f7fb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.container{
+    padding-top:30px;
+    padding-bottom:30px;
+}
+
+.card{
+    border:none;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.card h2{
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.card p{
+    font-size:15px;
+}
+
+.form-label{
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.form-control{
+    height:50px;
+    border-radius:12px;
+    padding:10px 15px;
+    transition:.3s;
+}
+
+.form-control:focus{
+    border-color:#0d6efd;
+    box-shadow:0 0 10px rgba(13,110,253,.15);
+}
+
+.btn-primary{
+    height:52px;
+    font-size:17px;
+    font-weight:600;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+}
+
+#message{
+    min-height:24px;
+}
+
+/* ================= Tablet ================= */
+
+@media(max-width:992px){
+
+.container{
+    margin-top:20px !important;
+    padding:20px;
+}
+
+.card{
+    border-radius:18px;
+}
+
+.card .p-4{
+    padding:30px !important;
+}
+
+.card h2{
+    font-size:30px;
+}
+
+.form-control{
+    height:48px;
+}
+
+.btn-primary{
+    height:50px;
+}
+
+}
+
+/* ================= Mobile ================= */
+
+@media(max-width:768px){
+
+.container{
+    margin-top:15px !important;
+    padding:15px;
+}
+
+.col-md-6{
+    width:100%;
+}
+
+.card{
+    border-radius:16px;
+}
+
+.card .p-4{
+    padding:25px !important;
+}
+
+.card h2{
+    font-size:28px;
+}
+
+.card p{
+    font-size:14px;
+}
+
+.form-label{
+    font-size:15px;
+}
+
+.form-control{
+    height:48px;
+    font-size:15px;
+}
+
+.btn-primary{
+    height:48px;
+    font-size:16px;
+}
+
+}
+
+/* ================= Small Mobile ================= */
+
+@media(max-width:576px){
+
+.container{
+    margin-top:10px !important;
+    padding:10px;
+}
+
+.card{
+    border-radius:14px;
+}
+
+.card .p-4{
+    padding:20px !important;
+}
+
+.card h2{
+    font-size:24px;
+}
+
+.card p{
+    font-size:13px;
+}
+
+.form-label{
+    font-size:14px;
+}
+
+.form-control{
+    height:46px;
+    font-size:14px;
+}
+
+.btn-primary{
+    height:46px;
+    font-size:15px;
+}
+
+#message{
+    font-size:14px;
+}
+
+}
+/* Booking Success Page Responsive CSS */
+
+body {
+    overflow-x: hidden;
+}
+
+.success-card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Logo */
+.text-primary.fw-bold {
+    font-size: 28px;
+}
+
+/* Success Icon */
+.success-icon {
+    font-size: 35px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Table Styling */
+.table th {
+    width: 40%;
+    font-weight: 600;
+}
+
+.table td {
+    word-break: break-word;
+}
+
+
+/* Buttons */
+.btn {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+
+/* Tablet Responsive */
+@media (max-width: 992px) {
+
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .card-body {
+        padding: 35px !important;
+    }
+
+    .success-icon {
+        font-size: 60px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .card-body {
+        padding: 20px !important;
+    }
+
+
+    .text-primary.fw-bold {
+        font-size: 24px;
+    }
+
+
+    .success-icon {
+        font-size: 28px;
+    }
+
+
+    h2 {
+        font-size: 22px;
+    }
+
+
+    p {
+        font-size: 14px;
+    }
+
+
+    /* Make booking table mobile friendly */
+    .table {
+        font-size: 14px;
+    }
+
+
+    .table th {
+        width: 45%;
+    }
+
+
+    .btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+
+    .alert h5 {
+        font-size: 17px;
+    }
+
+
+    .alert p {
+        font-size: 13px;
+    }
+
+}
+
+
+/* Extra small devices */
+@media (max-width: 375px) {
+
+    .card-body {
+        padding: 15px !important;
+    }
+
+
+    .table th,
+    .table td {
+        display: block;
+        width: 100%;
+        text-align: left;
+    }
+
+
+    .table th {
+        padding-bottom: 2px;
+    }
+
+
+    .table td {
+        padding-top: 0;
+        margin-bottom: 12px;
+    }
+
+}
+/* ================================
+   TripWise Profile Responsive CSS
+================================ */
+
+
+/* Main container */
+.container {
+    max-width: 1100px;
+}
+
+
+/* Cards */
+.card {
+    border-radius: 18px;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+
+/* Heading */
+h2 {
+    font-size: 32px;
+}
+
+h4 {
+    font-size: 22px;
+}
+
+
+/* User Information */
+.card p {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+
+/* Dashboard Cards */
+.row .card {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.row .card h1 {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+
+.row .card h3 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+
+/* Buttons */
+.btn {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+
+/* Tablet Responsive */
+@media(max-width: 992px) {
+
+    .container {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+
+    h2 {
+        font-size: 28px;
+    }
+
+
+    .card {
+        padding: 25px !important;
+    }
+
+
+    .row .card h1 {
+        font-size: 40px;
+    }
+
+}
+
+
+/* Mobile Responsive */
+@media(max-width:576px) {
+
+    .container {
+        margin-top: 30px !important;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+
+    h2 {
+        font-size: 24px;
+    }
+
+
+    .text-center.text-muted {
+        font-size: 14px;
+    }
+
+
+    h4 {
+        font-size: 18px;
+    }
+
+
+    /* User Information */
+    .card p {
+        font-size: 14px;
+    }
+
+
+    /* Dashboard Cards */
+    .row .card {
+        min-height: 150px;
+    }
+
+
+    .row .card h1 {
+        font-size: 35px;
+    }
+
+
+    .row .card h3 {
+        font-size: 24px;
+    }
+
+
+    .row .card p {
+        font-size: 14px;
+    }
+
+
+    /* Quick Action Buttons */
+    .btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+}
+
+
+/* Extra Small Mobile */
+@media(max-width:375px) {
+
+    .card {
+        border-radius: 12px;
+    }
+
+
+    h2 {
+        font-size: 22px;
+    }
+
+
+    .row .card h1 {
+        font-size: 30px;
+    }
+
+
+    .row .card h3 {
+        font-size: 20px;
+    }
+
+}
+/* Wishlist Page Responsive Design */
+
+body {
+    overflow-x: hidden;
+}
+
+/* Navbar Responsive */
+.navbar .container {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+}
+
+/* Wishlist Heading */
+h2 {
+    font-size: 2rem;
+}
+
+/* Wishlist Cards Container */
+#wishlistContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Responsive for tablets */
+@media (max-width: 768px) {
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .navbar .btn {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+
+    h2 {
+        font-size: 1.7rem;
+    }
+
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+}
+
+
+/* Responsive for mobile phones */
+@media (max-width: 576px) {
+
+    .navbar .container {
+        justify-content: space-between;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .navbar .btn {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    p {
+        font-size: 0.9rem;
+    }
+
+    #wishlistContainer {
+        margin-top: 15px;
+    }
+
+}
+
+
+/* Extra small devices */
+@media (max-width: 400px) {
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .navbar .btn {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .navbar .container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+}
