@@ -1,3 +1,4 @@
+require("dotenv").config();
 let express=require("express");
 let jwt=require("jsonwebtoken")
 let app=express()
@@ -21,7 +22,7 @@ app.get("/home",(req,res)=>{
     res.json({'message': 'Welcome to ✈TripWise'})
 })
 app.get("/packages",async(req,res)=>{
-    let client=new MongoClient("mongodb://localhost:27017/");
+    let client=new MongoClient(process.env.MONGO_URI);
     await client.connect();
     let db=client.db("tripwise")
     let collection = db.collection("packages");
@@ -32,7 +33,7 @@ app.get("/packages",async(req,res)=>{
     
 })
 app.post("/addpackages",async(req,res)=>{
-    let client=new MongoClient("mongodb://localhost:27017/");
+    let client=new MongoClient(process.env.MONGO_URI);
     await client.connect();
     let db=client.db("tripwise")
     let collection = db.collection("packages");
@@ -44,7 +45,7 @@ app.post("/addpackages",async(req,res)=>{
 })
 app.put("/updatepackage/:id", async (req, res) => {
 
-    let client = new MongoClient("mongodb://localhost:27017/");
+    let client = new MongoClient(process.env.MONGO_URI);
 
     await client.connect();
 
@@ -68,7 +69,7 @@ app.put("/updatepackage/:id", async (req, res) => {
 });
 app.delete("/deletepackage/:id", async (req, res) => {
 
-    let client = new MongoClient("mongodb://localhost:27017/");
+    let client = new MongoClient(process.env.MONGO_URI);
     await client.connect();
 
     let db = client.db("tripwise");
@@ -87,7 +88,7 @@ app.delete("/deletepackage/:id", async (req, res) => {
 });
 app.post("/register", async (req, res) => {
 
-    let client = new MongoClient("mongodb://localhost:27017/");
+    let client = new MongoClient(process.env.MONGO_URI);
 
     await client.connect();
 
@@ -108,7 +109,7 @@ app.post("/login",async(req,res)=>{
     let email=req.body.email;
     let password=req.body.password;
     try{
-        let client=new MongoClient("mongodb://localhost:27017/");
+        let client=new MongoClient(process.env.MONGO_URI);
         await client.connect();
         let db=client.db("tripwise")
         let usersCollection=db.collection("users");
@@ -159,7 +160,7 @@ app.post("/bookpackage", async (req, res) => {
 
         let payload = jwt.verify(token, "!@#$%^&*()8(");
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -191,7 +192,7 @@ app.get("/mybookings", async (req, res) => {
 
         let payload = jwt.verify(token, "!@#$%^&*()8(");
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -221,7 +222,7 @@ app.delete("/cancelbooking/:id", async (req, res) => {
 
         let payload = jwt.verify(token, "!@#$%^&*()8(");
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -269,7 +270,7 @@ app.get("/allusers", async (req, res) => {
 
         }
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
 
         await client.connect();
 
@@ -312,7 +313,7 @@ app.get("/allbookings", async (req, res) => {
             });
         }
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -349,7 +350,7 @@ app.put("/bookingstatus/:id", async (req, res) => {
 
         }
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -403,7 +404,7 @@ app.get("/dashboard", async (req, res) => {
             });
         }
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -433,7 +434,7 @@ app.get("/search", async (req, res) => {
 
     let destination = req.query.destination;
 
-    let client = new MongoClient("mongodb://localhost:27017/");
+    let client = new MongoClient(process.env.MONGO_URI);
     await client.connect();
 
     let db = client.db("tripwise");
@@ -449,7 +450,7 @@ app.get("/filter", async (req, res) => {
 
     let maxPrice = Number(req.query.maxPrice);
 
-    let client = new MongoClient("mongodb://localhost:27017/");
+    let client = new MongoClient(process.env.MONGO_URI);
     await client.connect();
 
     let db = client.db("tripwise");
@@ -468,7 +469,7 @@ app.get("/sort", async (req, res) => {
 
     let order = req.query.order;
 
-    let client = new MongoClient("mongodb://localhost:27017/");
+    let client = new MongoClient(process.env.MONGO_URI);
     await client.connect();
 
     let db = client.db("tripwise");
@@ -493,7 +494,7 @@ app.get("/profiledashboard", async (req, res) => {
 
         let payload = jwt.verify(token, "!@#$%^&*()8(");
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -562,7 +563,7 @@ app.get("/pagination", async (req, res) => {
 
     let skip = (page - 1) * limit;
 
-    let client = new MongoClient("mongodb://localhost:27017/");
+    let client = new MongoClient(process.env.MONGO_URI);
     await client.connect();
 
     let db = client.db("tripwise");
@@ -586,7 +587,7 @@ app.post("/wishlist", async (req, res) => {
 
         let payload = jwt.verify(token, "!@#$%^&*()8(");
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -620,7 +621,7 @@ app.get("/wishlist", async (req, res) => {
 
         let payload = jwt.verify(token, "!@#$%^&*()8(");
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -651,7 +652,7 @@ app.delete("/wishlist/:id", async (req, res) => {
 
         let payload = jwt.verify(token, "!@#$%^&*()8(");
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -731,7 +732,7 @@ Include:
 
         let itinerary = result.response.text();
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
 
         await client.connect();
 
@@ -784,7 +785,7 @@ app.get("/my-ai-trips", async (req, res) => {
 
         let payload = jwt.verify(token, "!@#$%^&*()8(");
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -838,7 +839,7 @@ app.post("/ai-budget-planner", async (req, res) => {
 
         const budgetPlan = result.response.text();
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
@@ -922,7 +923,7 @@ app.post("/ai-travel-safety", async (req, res) => {
 
         const safetyAdvice = result.response.text();
 
-        let client = new MongoClient("mongodb://localhost:27017/");
+        let client = new MongoClient(process.env.MONGO_URI);
         await client.connect();
 
         let db = client.db("tripwise");
