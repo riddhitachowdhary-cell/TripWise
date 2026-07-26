@@ -47,7 +47,7 @@ document.querySelector("#registerForm").addEventListener("submit", async functio
 
         setTimeout(function () {
 
-            window.location.href = "login.html";
+            window.location.href = "index.html";
 
         }, 1000);
 

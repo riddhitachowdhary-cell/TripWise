@@ -3,7 +3,7 @@ const API = "https://tripwise-backend-pcg0.onrender.com";
 let token = localStorage.getItem("tripwise_token");
 
 if (!token) {
-    window.location.href = "login.html";
+    window.location.href = "index.html";
 }
 
 let payload = JSON.parse(atob(token.split(".")[1]));
@@ -19,7 +19,7 @@ let logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
     logoutBtn.addEventListener("click", function () {
         localStorage.removeItem("tripwise_token");
-        window.location.href = "login.html";
+        window.location.href = "index.html";
     });
 }
 
