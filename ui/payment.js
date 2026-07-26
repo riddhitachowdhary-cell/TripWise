@@ -1,20 +1,21 @@
-const API_URL = "https://tripwise-backend-pcg0.onrender.com";
-
 let booking = JSON.parse(localStorage.getItem("bookingData"));
 
 document.getElementById("name").innerHTML = booking.name;
-document.getElementById("destination").innerHTML = booking.destination;
-document.getElementById("travelDate").innerHTML = booking.travelDate;
-document.getElementById("travelers").innerHTML = booking.travelers;
-document.getElementById("price").innerHTML = booking.price;
 
+document.getElementById("destination").innerHTML = booking.destination;
+
+document.getElementById("travelDate").innerHTML = booking.travelDate;
+
+document.getElementById("travelers").innerHTML = booking.travelers;
+
+document.getElementById("price").innerHTML = booking.price;
 let token = localStorage.getItem("tripwise_token");
 
 document.getElementById("payBtn").addEventListener("click", async function () {
 
     try {
 
-        let response = await fetch(`${API_URL}/create-order`, {
+        let response = await fetch("http://localhost:5000/create-order", {
 
             method: "POST",
 
@@ -30,79 +31,79 @@ document.getElementById("payBtn").addEventListener("click", async function () {
 
         let order = await response.json();
 
+        console.log(order);
         var options = {
 
-            key: "rzp_test_TEHK010H0z4aqE",
+    key: "rzp_test_TEHK010H0z4aqE",
 
-            amount: order.amount,
+    amount: order.amount,
 
-            currency: order.currency,
+    currency: order.currency,
 
-            name: "TripWise",
+    name: "TripWise",
 
-            description: "Travel Package Booking",
+    description: "Travel Package Booking",
 
-            order_id: order.id,
+    order_id: order.id,
+    handler: async function (response) {
 
-            handler: async function (response) {
+    alert("Payment Successful!");
 
-                alert("Payment Successful!");
+    let token = localStorage.getItem("tripwise_token");
 
-                try {
+    try {
 
-                    let booking = JSON.parse(localStorage.getItem("bookingData"));
+        let booking = JSON.parse(localStorage.getItem("bookingData"));
 
-                    let res = await fetch(`${API_URL}/bookpackage`, {
+        let res = await fetch("http://localhost:5000/bookpackage", {
 
-                        method: "POST",
+            method: "POST",
 
-                        headers: {
+            headers: {
 
-                            "Content-Type": "application/json",
+                "Content-Type": "application/json",
 
-                            "Authorization": token
-
-                        },
-
-                        body: JSON.stringify(booking)
-
-                    });
-
-                    let data = await res.json();
-
-                    if (data.message === "Package Booked Successfully") {
-
-                        window.location.href = "success.html";
-
-                    } else {
-
-                        alert(data.message);
-
-                    }
-
-                }
-
-                catch (error) {
-
-                    console.log(error);
-
-                    alert("Booking Failed");
-
-                }
+                "Authorization": token
 
             },
 
-            theme: {
+            body: JSON.stringify(booking)
 
-                color: "#0d6efd"
+        });
 
-            }
+        let data = await res.json();
 
-        };
+        console.log(data);
 
-        var rzp = new Razorpay(options);
+        if (data.message === "Package Booked Successfully") {
 
-        rzp.open();
+            window.location.href = "success.html";
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.log(error);
+
+        alert("Booking Failed");
+
+    }
+
+},
+
+    theme: {
+
+        color: "#0d6efd"
+
+    }
+
+};
+
+var rzp = new Razorpay(options);
+
+rzp.open();
 
     }
 

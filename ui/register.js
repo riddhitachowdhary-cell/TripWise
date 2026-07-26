@@ -1,5 +1,3 @@
-const API_URL = "https://tripwise-backend-pcg0.onrender.com";
-
 document.querySelector("#registerForm").addEventListener("submit", async function (e) {
 
     e.preventDefault();
@@ -20,7 +18,7 @@ document.querySelector("#registerForm").addEventListener("submit", async functio
 
     try {
 
-        let response = await fetch(`${API_URL}/register`, {
+        let response = await fetch("http://localhost:5000/register", {
 
             method: "POST",
 
@@ -47,7 +45,7 @@ document.querySelector("#registerForm").addEventListener("submit", async functio
 
         setTimeout(function () {
 
-            window.location.href = "index.html";
+            window.location.href = "login.html";
 
         }, 1000);
 

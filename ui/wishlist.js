@@ -1,16 +1,14 @@
-const API_URL = "https://tripwise-backend-pcg0.onrender.com";
-
 let token = localStorage.getItem("tripwise_token");
 
 async function loadWishlist() {
 
     try {
 
-        let response = await fetch(`${API_URL}/wishlist`, {
+        let response = await fetch("http://localhost:5000/wishlist", {
 
             headers: {
 
-                "Authorization": token
+                Authorization: token
 
             }
 
@@ -51,7 +49,7 @@ async function loadWishlist() {
                 <div class="card shadow h-100">
 
                    <img
-                   src="${item.image}"
+                   src="http://localhost:5000/uploads/${item.image}"
                    class="card-img-top"
                    style="height:220px;object-fit:cover;">
 
@@ -59,11 +57,23 @@ async function loadWishlist() {
 
                         <h4>${item.name}</h4>
 
-                        <p>📍 ${item.destination}</p>
+                        <p>
 
-                        <p>💰 ₹${item.price}</p>
+                            📍 ${item.destination}
 
-                        <p>📅 ${item.days}</p>
+                        </p>
+
+                        <p>
+
+                            💰 ₹${item.price}
+
+                        </p>
+
+                        <p>
+
+                            📅 ${item.days}
+
+                        </p>
 
                         <button
                         class="btn btn-success w-100 mb-2"
@@ -115,13 +125,13 @@ async function removeWishlist(id){
 
     try{
 
-        let response = await fetch(`${API_URL}/wishlist/${id}`,{
+        let response = await fetch("http://localhost:5000/wishlist/"+id,{
 
             method:"DELETE",
 
             headers:{
 
-                "Authorization": token
+                Authorization:token
 
             }
 

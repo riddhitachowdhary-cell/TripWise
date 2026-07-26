@@ -1,5 +1,3 @@
-const API_URL = "https://tripwise-backend-pcg0.onrender.com";
-
 let token = localStorage.getItem("tripwise_token");
 
 let params = new URLSearchParams(window.location.search);
@@ -9,11 +7,12 @@ let id = params.get("id");
 let selectedPackage = null;
 
 // Load Package Details
+
 async function loadPackage() {
 
     try {
 
-        let response = await fetch(`${API_URL}/packages`);
+        let response = await fetch("http://localhost:5000/packages");
 
         let packages = await response.json();
 
@@ -33,10 +32,14 @@ async function loadPackage() {
 
         }
 
+        // Image
+
         document.getElementById("packageImage").src =
             selectedPackage.image ||
             selectedPackage.images ||
             "default.jpg";
+
+        // Details
 
         document.getElementById("packageName").innerHTML =
             selectedPackage.name;
@@ -66,6 +69,7 @@ async function loadPackage() {
 }
 
 // Book Now
+
 document.getElementById("bookNow").addEventListener("click", function () {
 
     if (!selectedPackage) {
@@ -76,8 +80,11 @@ document.getElementById("bookNow").addEventListener("click", function () {
     }
 
     localStorage.setItem(
+
         "selectedPackage",
+
         JSON.stringify(selectedPackage)
+
     );
 
     window.location.href = "booking.html";
@@ -85,6 +92,7 @@ document.getElementById("bookNow").addEventListener("click", function () {
 });
 
 // Wishlist
+
 document.getElementById("wishlistBtn").addEventListener("click", addToWishlist);
 
 async function addToWishlist() {
@@ -92,7 +100,9 @@ async function addToWishlist() {
     if (!token) {
 
         alert("Please Login First");
-        window.location.href = "index.html";
+
+        window.location.href = "login.html";
+
         return;
 
     }
@@ -100,19 +110,21 @@ async function addToWishlist() {
     if (!selectedPackage) {
 
         alert("Package Not Loaded");
+
         return;
 
     }
 
     try {
 
-        let response = await fetch(`${API_URL}/wishlist`, {
+        let response = await fetch("http://localhost:5000/wishlist", {
 
             method: "POST",
 
             headers: {
 
                 "Content-Type": "application/json",
+
                 "Authorization": token
 
             },
@@ -120,11 +132,18 @@ async function addToWishlist() {
             body: JSON.stringify({
 
                 packageId: selectedPackage._id,
+
                 name: selectedPackage.name,
+
                 destination: selectedPackage.destination,
+
                 price: selectedPackage.price,
+
                 days: selectedPackage.days,
-                image: selectedPackage.image || selectedPackage.images
+
+                image:
+                    selectedPackage.image ||
+                    selectedPackage.images
 
             })
 
@@ -147,4 +166,5 @@ async function addToWishlist() {
 }
 
 // Load Package
+
 loadPackage();

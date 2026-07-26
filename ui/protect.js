@@ -4,6 +4,6 @@ if (!protectToken) {
 
     alert("Please Login First");
 
-    window.location.href = "index.html";
+    window.location.href = "login.html";
 
 }

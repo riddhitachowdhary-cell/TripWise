@@ -1,15 +1,15 @@
-const API_URL = "https://tripwise-backend-pcg0.onrender.com";
-
 let token = localStorage.getItem("tripwise_token");
 
 async function loadBookings() {
 
     try {
 
-        let response = await fetch(`${API_URL}/allbookings`, {
+        let response = await fetch("http://localhost:5000/allbookings", {
 
             headers: {
+
                 Authorization: token
+
             }
 
         });
@@ -23,11 +23,12 @@ async function loadBookings() {
         if (bookings.message) {
 
             alert(bookings.message);
+
             return;
 
         }
 
-        if (bookings.length === 0) {
+        if (bookings.length == 0) {
 
             table.innerHTML = `
 
@@ -47,25 +48,31 @@ async function loadBookings() {
 
         }
 
-        bookings.forEach(function (item) {
+        bookings.forEach(function(item) {
 
             let badge = "";
 
-            if (item.status === "Pending") {
+            if(item.status=="Pending"){
 
-                badge = "warning";
+                badge="warning";
 
-            } else if (item.status === "Confirmed") {
+            }
 
-                badge = "success";
+            else if(item.status=="Confirmed"){
 
-            } else if (item.status === "Completed") {
+                badge="success";
 
-                badge = "primary";
+            }
 
-            } else {
+            else if(item.status=="Completed"){
 
-                badge = "danger";
+                badge="primary";
+
+            }
+
+            else{
+
+                badge="danger";
 
             }
 
@@ -86,7 +93,9 @@ async function loadBookings() {
                 <td>
 
                     <span class="badge bg-${badge}">
+
                         ${item.status}
+
                     </span>
 
                 </td>
@@ -94,23 +103,41 @@ async function loadBookings() {
                 <td>
 
                     <select
-                        class="form-select"
-                        onchange="updateStatus('${item._id}', this.value)">
 
-                        <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>
-                            Pending
+                    class="form-select"
+
+                    onchange="updateStatus('${item._id}',this.value)">
+
+                        <option value="Pending"
+
+                        ${item.status=="Pending"?"selected":""}>
+
+                        Pending
+
                         </option>
 
-                        <option value="Confirmed" ${item.status === "Confirmed" ? "selected" : ""}>
-                            Confirmed
+                        <option value="Confirmed"
+
+                        ${item.status=="Confirmed"?"selected":""}>
+
+                        Confirmed
+
                         </option>
 
-                        <option value="Completed" ${item.status === "Completed" ? "selected" : ""}>
-                            Completed
+                        <option value="Completed"
+
+                        ${item.status=="Completed"?"selected":""}>
+
+                        Completed
+
                         </option>
 
-                        <option value="Cancelled" ${item.status === "Cancelled" ? "selected" : ""}>
-                            Cancelled
+                        <option value="Cancelled"
+
+                        ${item.status=="Cancelled"?"selected":""}>
+
+                        Cancelled
+
                         </option>
 
                     </select>
@@ -125,33 +152,35 @@ async function loadBookings() {
 
     }
 
-    catch (error) {
+    catch(error){
 
         console.log(error);
+
         alert("Unable to Load Bookings");
 
     }
 
 }
 
-async function updateStatus(id, status) {
+async function updateStatus(id,status){
 
-    try {
+    try{
 
-        let response = await fetch(`${API_URL}/bookingstatus/${id}`, {
+        let response = await fetch("http://localhost:5000/bookingstatus/"+id,{
 
-            method: "PUT",
+            method:"PUT",
 
-            headers: {
+            headers:{
 
-                "Content-Type": "application/json",
-                Authorization: token
+                "Content-Type":"application/json",
+
+                Authorization:token
 
             },
 
-            body: JSON.stringify({
+            body:JSON.stringify({
 
-                status: status
+                status:status
 
             })
 
@@ -165,7 +194,7 @@ async function updateStatus(id, status) {
 
     }
 
-    catch (error) {
+    catch(error){
 
         console.log(error);
 
