@@ -1,3 +1,5 @@
+const API_URL = "https://tripwise-backend-pcg0.onrender.com";
+
 document.getElementById("searchBtn").addEventListener("click", searchPackage);
 
 async function searchPackage() {
@@ -14,9 +16,8 @@ async function searchPackage() {
 
     try {
 
-       let response = await fetch(
-            "http://localhost:5000/search?destination=" +
-            encodeURIComponent(destination)
+        let response = await fetch(
+            `${API_URL}/search?destination=` + encodeURIComponent(destination)
         );
 
         let packages = await response.json();
@@ -71,7 +72,7 @@ async function searchPackage() {
                         <p>${item.description}</p>
 
                         <a
-                        href="packagedetails.html?id=${item._id}"
+                        href="package-details.html?id=${item._id}"
                         class="btn btn-primary w-100">
 
                         View Details

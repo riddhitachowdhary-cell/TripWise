@@ -4,7 +4,7 @@ async function loadUsers() {
 
     try {
 
-        let response = await fetch("http://localhost:5000/allusers", {
+        let response = await fetch("https://tripwise-backend-pcg0.onrender.com/allusers", {
 
             headers: {
 

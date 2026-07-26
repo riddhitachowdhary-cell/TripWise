@@ -1,73 +1,44 @@
-document.querySelector("#tripForm").addEventListener("submit", async function (e) {
+let btn = document.querySelector("#generateBudget");
 
-    e.preventDefault();
+btn.addEventListener("click", async function () {
 
     let token = localStorage.getItem("tripwise_token");
 
     if (!token) {
-
         alert("Please Login First");
-
         window.location.href = "login.html";
-
         return;
-
     }
 
     let destination = document.querySelector("#destination").value;
     let budget = document.querySelector("#budget").value;
     let days = document.querySelector("#days").value;
-    let travellers = document.querySelector("#travellers").value;
-
-    let interests = [];
-
-    let cards = document.querySelectorAll("#travellerInterests .card");
-
-    cards.forEach(function(card, index){
-
-        let selected = [];
-
-        card.querySelectorAll(".travellerInterest:checked").forEach(function(item){
-
-            selected.push(item.value);
-
-        });
-
-        interests.push({
-
-            traveller: index + 1,
-
-            interests: selected
-
-        });
-
-    });
+    let people = document.querySelector("#people").value;
+    let travelStyle = document.querySelector("#travelStyle").value;
 
     document.querySelector("#loader").style.display = "block";
-
     document.querySelector("#resultCard").style.display = "none";
+
+    btn.disabled = true;
+    btn.innerHTML = "Generating...";
 
     try {
 
-        let response = await fetch("http://localhost:5000/ai-trip-planner", {
+        let response = await fetch("https://tripwise-backend-pcg0.onrender.com/ai-budget-planner", {
 
             method: "POST",
 
             headers: {
-
                 "Content-Type": "application/json",
                 "Authorization": token
-
             },
 
             body: JSON.stringify({
-
                 destination,
                 budget,
                 days,
-                travellers,
-                interests
-
+                people,
+                travelStyle
             })
 
         });
@@ -76,30 +47,24 @@ document.querySelector("#tripForm").addEventListener("submit", async function (e
 
         document.querySelector("#loader").style.display = "none";
 
+        btn.disabled = false;
+        btn.innerHTML = "Generate AI Budget";
+
         document.querySelector("#resultCard").style.display = "block";
 
-        if (data.message === "AI Trip Generated Successfully") {
+        if (data.message === "AI Budget Generated Successfully") {
 
-            let html = data.itinerary;
+            let html = data.budgetPlan;
 
-            html = html.replace(/^# (.*)$/gm,
-                `<h2 class="text-primary mt-4 mb-3">$1</h2>`);
-
-            html = html.replace(/^## (.*)$/gm,
-                `<h4 class="text-success mt-3">$1</h4>`);
-
-            html = html.replace(/\*\*(.*?)\*\*/g,
-                `<strong>$1</strong>`);
-
-            html = html.replace(/^- (.*)$/gm,
-                `<li>$1</li>`);
-
+            html = html.replace(/^# (.*)$/gm, `<h2 class="text-success mt-4">$1</h2>`);
+            html = html.replace(/^## (.*)$/gm, `<h4 class="text-primary mt-3">$1</h4>`);
+            html = html.replace(/\*\*(.*?)\*\*/g, `<strong>$1</strong>`);
+            html = html.replace(/^- (.*)$/gm, `<li>$1</li>`);
+            html = html.replace(/(<li>.*<\/li>)/gs, `<ul>$1</ul>`);
             html = html.replace(/\n/g, "<br>");
 
             document.querySelector("#result").innerHTML = `
-                <h5 class="text-primary mb-3">
-                    📍 ${destination}
-                </h5>
+                <h4 class="text-success mb-3">📍 ${destination}</h4>
                 ${html}
             `;
 
@@ -113,19 +78,19 @@ document.querySelector("#tripForm").addEventListener("submit", async function (e
 
         }
 
-    }
+    } catch (error) {
 
-    catch (err) {
-
-        console.log(err);
+        console.error(error);
 
         document.querySelector("#loader").style.display = "none";
+        btn.disabled = false;
+        btn.innerHTML = "Generate AI Budget";
 
         document.querySelector("#resultCard").style.display = "block";
 
         document.querySelector("#result").innerHTML = `
             <div class="alert alert-danger">
-                Unable to generate AI trip. Please try again.
+                Unable to generate budget. Please try again.
             </div>
         `;
 

@@ -2,7 +2,6 @@ let button = document.querySelector("#generateSafety");
 
 button.addEventListener("click", async function () {
 
-    // Login Check
     let token = localStorage.getItem("tripwise_token");
 
     if (!token) {
@@ -13,7 +12,6 @@ button.addEventListener("click", async function () {
 
     }
 
-    // Form Values
     let destination = document.querySelector("#destination").value.trim();
     let travelerType = document.querySelector("#travelerType").value;
 
@@ -24,7 +22,6 @@ button.addEventListener("click", async function () {
 
     }
 
-    // HTML Elements
     let loader = document.querySelector("#loader");
     let resultCard = document.querySelector("#resultCard");
     let result = document.querySelector("#result");
@@ -32,7 +29,6 @@ button.addEventListener("click", async function () {
     loader.style.display = "block";
     resultCard.style.display = "none";
 
-    // Button Loading
     button.disabled = true;
 
     button.innerHTML = `
@@ -42,7 +38,7 @@ button.addEventListener("click", async function () {
 
     try {
 
-        let response = await fetch("http://localhost:5000/ai-travel-safety", {
+        let response = await fetch("https://tripwise-backend-pcg0.onrender.com/ai-travel-safety", {
 
             method: "POST",
 
@@ -71,30 +67,23 @@ button.addEventListener("click", async function () {
 
             let html = data.safetyAdvice;
 
-            // Main Heading
             html = html.replace(/^# (.*)$/gm,
                 `<h2 class="text-primary mt-4">$1</h2>`);
 
-            // Sub Heading
             html = html.replace(/^## (.*)$/gm,
                 `<h4 class="text-success mt-4">$1</h4>`);
 
-            // Bold Text
             html = html.replace(/\*\*(.*?)\*\*/g,
                 `<strong>$1</strong>`);
 
-            // Bullet Points
             html = html.replace(/^- (.*)$/gm,
                 `<li class="mb-2">$1</li>`);
 
-            // Wrap Bullet Points
             html = html.replace(/(<li.*<\/li>)/gs,
                 `<ul class="list-group list-group-flush mb-3">$1</ul>`);
 
-            // Horizontal Rules
             html = html.replace(/^---$/gm, "<hr>");
 
-            // Line Breaks
             html = html.replace(/\n/g, "<br>");
 
             result.innerHTML = `
@@ -129,9 +118,7 @@ ${html}
 
 `;
 
-        }
-
-        else {
+        } else {
 
             result.innerHTML = `
 
@@ -145,9 +132,7 @@ ${data.message}
 
         }
 
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.log(error);
 
@@ -179,8 +164,6 @@ Please check:
 `;
 
     }
-
-    // Enable Button Again
 
     button.disabled = false;
 

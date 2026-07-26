@@ -4,7 +4,7 @@ async function loadBookings() {
 
     try {
 
-        let response = await fetch("http://localhost:5000/allbookings", {
+        let response = await fetch("https://tripwise-backend-pcg0.onrender.com/allbookings", {
 
             headers: {
 
@@ -69,12 +69,13 @@ async function loadBookings() {
 }
 
 loadBookings();
+
 async function confirmBooking(id){
 
     try{
 
         let response = await fetch(
-            "http://localhost:5000/bookingstatus/" + id,
+            "https://tripwise-backend-pcg0.onrender.com/bookingstatus/" + id,
             {
 
                 method: "PUT",
@@ -83,13 +84,13 @@ async function confirmBooking(id){
 
                     "Content-Type":"application/json",
 
-                    Authorization:token
+                    Authorization: token
 
                 },
 
-                body:JSON.stringify({
+                body: JSON.stringify({
 
-                    status:"Confirmed"
+                    status: "Confirmed"
 
                 })
 

@@ -39,17 +39,11 @@ let bookingDate = today.toLocaleDateString("en-IN", {
 // Show Data
 
 document.getElementById("bookingId").innerHTML = bookingId;
-
 document.getElementById("bookingDate").innerHTML = bookingDate;
-
 document.getElementById("name").innerHTML = booking.name;
-
 document.getElementById("destination").innerHTML = booking.destination;
-
 document.getElementById("travelDate").innerHTML = booking.travelDate;
-
 document.getElementById("travelers").innerHTML = booking.travelers;
-
 document.getElementById("price").innerHTML = booking.price;
 
 // Download Invoice

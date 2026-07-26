@@ -1,10 +1,12 @@
+const API_URL = "https://tripwise-backend-pcg0.onrender.com";
+
 let token = localStorage.getItem("tripwise_token");
 
 async function loadPackages() {
 
     try {
 
-        let response = await fetch("http://localhost:5000/packages");
+        let response = await fetch(`${API_URL}/packages`);
 
         let packages = await response.json();
 
@@ -56,7 +58,7 @@ async function loadPackages() {
 
         });
 
-        if (packages.length == 0) {
+        if (packages.length === 0) {
 
             table.innerHTML = `
 
@@ -98,9 +100,13 @@ async function deletePackage(id) {
 
     try {
 
-        let response = await fetch("http://localhost:5000/deletepackage/" + id, {
+        let response = await fetch(`${API_URL}/deletepackage/${id}`, {
 
-            method: "DELETE"
+            method: "DELETE",
+
+            headers: {
+                "Authorization": token
+            }
 
         });
 

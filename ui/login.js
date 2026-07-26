@@ -1,3 +1,5 @@
+const API_URL = "https://tripwise-backend-pcg0.onrender.com";
+
 let loginForm = document.querySelector("#loginForm");
 
 loginForm.addEventListener("submit", async function (e) {
@@ -9,7 +11,7 @@ loginForm.addEventListener("submit", async function (e) {
 
     try {
 
-        let response = await fetch("http://localhost:5000/login", {
+        let response = await fetch(`${API_URL}/login`, {
 
             method: "POST",
 
@@ -36,7 +38,7 @@ loginForm.addEventListener("submit", async function (e) {
                 atob(data.tripwise_token.split(".")[1])
             );
 
-            if (payload.role == "admin") {
+            if (payload.role === "admin") {
 
                 window.location.href = "admin-dash.html";
 
@@ -50,9 +52,8 @@ loginForm.addEventListener("submit", async function (e) {
 
     } catch (error) {
 
-        alert("Unable to connect to server.");
-
         console.log(error);
+        alert("Unable to connect to server.");
 
     }
 

@@ -1,9 +1,10 @@
+const API_URL = "https://tripwise-backend-pcg0.onrender.com";
 
 async function loadPackages() {
 
     try {
 
-        let response = await fetch("http://localhost:5000/packages");
+        let response = await fetch(`${API_URL}/packages`);
 
         let packages = await response.json();
 
@@ -36,7 +37,7 @@ async function loadPackages() {
                         </p>
 
                         <p class="mb-2">
-                            📅 ${item.days}
+                            📅 ${item.days} Days
                         </p>
 
                         <h4 class="text-primary fw-bold mb-3">
@@ -80,4 +81,3 @@ function viewDetails(id){
 }
 
 loadPackages();
-

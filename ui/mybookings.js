@@ -1,3 +1,5 @@
+const API_URL = "https://tripwise-backend-pcg0.onrender.com";
+
 let token = localStorage.getItem("tripwise_token");
 
 if (!token) {
@@ -10,57 +12,96 @@ if (!token) {
 
 async function loadBookings() {
 
-    let response = await fetch("http://localhost:5000/mybookings", {
+    try {
 
-        headers: {
+        let response = await fetch(`${API_URL}/mybookings`, {
 
-            "Authorization": token
+            headers: {
+
+                "Authorization": token
+
+            }
+
+        });
+
+        let bookings = await response.json();
+
+        let table = document.querySelector("#bookingTable");
+
+        table.innerHTML = "";
+
+        if (bookings.message) {
+
+            alert(bookings.message);
+            return;
 
         }
 
-    });
+        if (bookings.length === 0) {
 
-    let bookings = await response.json();
+            table.innerHTML = `
 
-    let table = document.querySelector("#bookingTable");
+            <tr>
 
-    table.innerHTML = "";
+                <td colspan="7" class="text-center">
 
-    bookings.forEach(function (booking) {
+                    No Bookings Found
 
-        table.innerHTML += `
+                </td>
 
-        <tr>
+            </tr>
 
-            <td>${booking.name}</td>
+            `;
 
-            <td>${booking.email}</td>
+            return;
 
-            <td>${booking.phone}</td>
+        }
 
-            <td>${booking.destination}</td>
+        bookings.forEach(function (booking) {
 
-            <td>${booking.travelDate}</td>
+            table.innerHTML += `
 
-            <td>${booking.travelers}</td>
+            <tr>
 
-            <td>
+                <td>${booking.name}</td>
 
-                <button
-                    class="btn btn-danger btn-sm"
-                    onclick="cancelBooking('${booking._id}')">
+                <td>${booking.email}</td>
 
-                    Cancel
+                <td>${booking.phone}</td>
 
-                </button>
+                <td>${booking.destination}</td>
 
-            </td>
+                <td>${booking.travelDate}</td>
 
-        </tr>
+                <td>${booking.travelers}</td>
 
-        `;
+                <td>
 
-    });
+                    <button
+                        class="btn btn-danger btn-sm"
+                        onclick="cancelBooking('${booking._id}')">
+
+                        Cancel
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+            `;
+
+        });
+
+    }
+
+    catch (error) {
+
+        console.log(error);
+
+        alert("Unable to Load Bookings");
+
+    }
 
 }
 
@@ -68,22 +109,34 @@ loadBookings();
 
 async function cancelBooking(id) {
 
-    let response = await fetch("http://localhost:5000/cancelbooking/" + id, {
+    try {
 
-        method: "DELETE",
+        let response = await fetch(`${API_URL}/cancelbooking/${id}`, {
 
-        headers: {
+            method: "DELETE",
 
-            "Authorization": token
+            headers: {
 
-        }
+                "Authorization": token
 
-    });
+            }
 
-    let data = await response.json();
+        });
 
-    alert(data.message);
+        let data = await response.json();
 
-    loadBookings();
+        alert(data.message);
+
+        loadBookings();
+
+    }
+
+    catch (error) {
+
+        console.log(error);
+
+        alert("Unable to Cancel Booking");
+
+    }
 
 }

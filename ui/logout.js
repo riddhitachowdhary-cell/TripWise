@@ -1,6 +1,4 @@
-
 let token = localStorage.getItem("tripwise_token");
-
 
 let loginBtn = document.getElementById("loginBtn");
 let registerBtn = document.getElementById("registerBtn");
@@ -32,8 +30,7 @@ if (token) {
 
     }
 
-}
-else {
+} else {
 
     if (loginBtn) loginBtn.style.display = "inline-block";
     if (registerBtn) registerBtn.style.display = "inline-block";

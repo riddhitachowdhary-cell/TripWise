@@ -1,15 +1,16 @@
-let profileToken = localStorage.getItem("tripwise_token");
+const API_URL = "https://tripwise-backend-pcg0.onrender.com";
 
+let profileToken = localStorage.getItem("tripwise_token");
 
 async function loadProfile() {
 
     try {
 
-        let response = await fetch("http://localhost:5000/profiledashboard", {
+        let response = await fetch(`${API_URL}/profiledashboard`, {
 
             headers: {
 
-                Authorization: profileToken
+                "Authorization": profileToken
 
             }
 
